@@ -8,8 +8,8 @@ const TABS = {
   members: { name: '회원', head: ['이름', '상태', '등록일시', '비밀번호(암호화)'] },
   matches: { name: '경기', head: ['ID', '날짜', 'A팀 1', 'A팀 2', 'A점수', 'B점수', 'B팀 1', 'B팀 2', '입력일시', '삭제일시'] },
   config: { name: '설정', head: ['항목', '값', '설명'] },
-  votes: { name: '참석', head: ['날짜', '이름', '참석', '게스트', '투표일시', '마감 후'] },
-  meets: { name: '정모', head: ['날짜', '상태', '추가 코트', '변경일시'] },
+  votes: { name: '참석', head: ['날짜', '이름', '참석', '투표일시', '마감 후'] },
+  meets: { name: '정모', head: ['날짜', '상태', '추가 코트', '변경일시', '게스트'] },
 };
 const KEY = { pin: '비밀번호', min: '최소 경기 수', account: '계좌', ask: '문의', code: '입장 코드' };
 const REST = '쉬는 중';
@@ -51,7 +51,7 @@ function doGet() {
 }
 
 /** GitHub Pages에 올린 화면이 보내는 요청. 아래 목록에 있는 함수만 부를 수 있습니다. */
-const OPEN = { enter, choosePin, getData, addMatch, deleteMatch, deleteTests, addMember, setMemberActive, deleteMember, setMinGames, resetPin, vote, cancelMeet, addCourt, removeCourt };
+const OPEN = { enter, choosePin, getData, addMatch, deleteMatch, deleteTests, addMember, setMemberActive, deleteMember, setMinGames, resetPin, vote, cancelMeet, addCourt, removeCourt, setGuests };
 function doPost(e) {
   const out = guard_(() => {
     const q = JSON.parse(e.postData.contents);
@@ -184,18 +184,16 @@ function setMinGames(pin, n) {
 }
 
 /** 로그인한 회원이 자기 참석 여부를 정합니다. 마감 뒤에 바꾸면 표시를 남기고, 정모가 시작되면 받지 않습니다. */
-function vote(key, date, yes, guests) {
+function vote(key, date, yes) {
   return save_(() => {
     const me = checkKey_(key), meet = meet_(date);
     if (!members_().some(m => m.name === me && m.active)) fail_('쉬는 중인 회원은 투표할 수 없어요. 관리자에게 복귀를 부탁해 주세요.');
     if (meet.canceled) fail_('취소된 정모예요.');
     if (meet.begun) fail_('이미 시작한 정모라 바꿀 수 없어요.');
-    guests = yes ? Number(guests || 0) : 0;
-    if (!Number.isInteger(guests) || guests < 0 || guests > 4) fail_('게스트는 네 분까지 적을 수 있어요.');
     const word = yes ? '참석' : '불참', i = rows_('votes').findIndex(r => day_(r[0]) === date && String(r[1]).trim() === me);
     const old = i < 0 ? null : rows_('votes')[i];
-    if (old && String(old[2]).trim() === word && Number(old[3]) === guests) return;
-    const row = [date, me, word, guests, now_(), meet.closed ? '마감 후' : ''];
+    if (old && String(old[2]).trim() === word) return;
+    const row = [date, me, word, now_(), meet.closed ? '마감 후' : ''];
     if (old) sheet_('votes').getRange(i + 2, 1, 1, row.length).setValues([row]);
     else sheet_('votes').appendRow(row);
   });
@@ -217,6 +215,16 @@ function addCourt(pin, date, n) {
 
 function removeCourt(pin, date, n) {
   return write_(pin, () => saveMeet_(date, m => { m.extra = m.extra.filter(x => x !== Number(n)); }));
+}
+
+/** 게스트는 투표를 마감한 뒤 관리자가 정모마다 인원을 정합니다. */
+function setGuests(pin, date, n) {
+  return write_(pin, () => saveMeet_(date, m => {
+    n = Number(n);
+    if (!m.closed) fail_('게스트는 투표를 마감한 뒤에 정할 수 있어요.');
+    if (!Number.isInteger(n) || n < 0 || n > 8) fail_('게스트는 여덟 분까지 정할 수 있어요.');
+    m.guests = n;
+  }));
 }
 
 /* ---------- 내부 함수 (끝에 _가 붙으면 화면에서 부를 수 없음) ---------- */
@@ -389,9 +397,9 @@ function meets_() {
     const at = (mon + p.day) * DAY, date = new Date(at).toISOString().slice(0, 10), s = set[date] || [], seen = {};
     return {
       date: date, start: p.start, end: p.end, court: p.court,
-      extra: String(s[2] || '').split(',').map(Number).filter(n => n > 0), canceled: String(s[1] || '').trim() === '취소',
+      extra: String(s[2] || '').split(',').map(Number).filter(n => n > 0), canceled: String(s[1] || '').trim() === '취소', guests: Number(s[4]) || 0,
       closed: now >= at - DAY + CLOSE * HOUR, begun: now >= at + p.start * HOUR, over: now >= at + p.end * HOUR,
-      votes: votes.filter(r => day_(r[0]) === date).map(r => ({ name: String(r[1]).trim(), yes: String(r[2]).trim() === '참석', guests: Number(r[3]) || 0, late: !!r[5] }))
+      votes: votes.filter(r => day_(r[0]) === date).map(r => ({ name: String(r[1]).trim(), yes: String(r[2]).trim() === '참석', late: !!r[4] }))
         .filter(v => v.name && !seen[v.name] && (seen[v.name] = true)),
     };
   });
@@ -407,7 +415,7 @@ function saveMeet_(date, change) {
   const m = meet_(date);
   if (m.over) fail_('이미 끝난 정모예요.');
   change(m);
-  const i = rows_('meets').findIndex(r => day_(r[0]) === m.date), row = [m.date, m.canceled ? '취소' : '', m.extra.join(','), now_()];
+  const i = rows_('meets').findIndex(r => day_(r[0]) === m.date), row = [m.date, m.canceled ? '취소' : '', m.extra.join(','), now_(), m.guests || ''];
   if (i < 0) sheet_('meets').appendRow(row);
   else sheet_('meets').getRange(i + 2, 1, 1, row.length).setValues([row]);
 }

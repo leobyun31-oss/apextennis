@@ -98,7 +98,7 @@ footer{background:var(--paper);color:#333;padding-block:32px 48px;font-size:14px
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}.yn button{border-color:var(--line);color:var(--ink);min-height:50px}.yn button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
 .mb dl{text-align:left;border-top:1px solid var(--line);padding-top:16px}.mb .adm{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px;justify-items:center}.mb .adm .add{margin:0;width:100%}.mb .adm input{text-align:center}.mb.off h3,.mb.off .when{text-decoration:line-through;color:var(--mute)}
 #p-meet .pin{margin-top:32px}#meetMsg:not(:empty){position:sticky;top:60px;z-index:4;width:fit-content;margin:0 auto 12px;background:var(--paper);border-radius:9999px;padding:8px 20px}
-a{color:var(--blue)}.guide .hi.to{margin-top:14px}.ft{display:inline-flex;align-items:center;gap:4px}.band{display:inline-grid;place-items:center;width:44px;height:44px}@media(max-width:640px){footer .in{gap:0 4px}footer .text{padding-inline:5px}.ft{gap:0}}
+a{color:var(--blue)}.guide .hi.to{margin-top:14px}.ft{display:inline-flex;align-items:center;gap:4px}.band{display:inline-grid;place-items:center;width:44px;height:44px}@media(max-width:640px){footer .in{gap:0 4px}footer .text{padding-inline:5px}.ft{gap:0}footer .in:has(#lock:not([hidden])) .ft{width:100%}}
 /* 첫 화면 */
 #door{min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:44px;background:#000;color:#fff;padding:32px 20px;text-align:center}
 #door img{width:min(200px,52vw);height:auto;display:block}
@@ -494,7 +494,7 @@ setInterval(()=>{if(!S.dateTouched)$("#fDate").value=today();if(!document.hidden
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){load();fresh()}});
 addEventListener("hashchange",()=>{if(location.hash==="#meet"){tab("meet");load();fresh()}});
 /* 브라우저가 예전 화면을 붙들고 있으면 새 화면으로 바꿉니다. 화면을 고쳐 올릴 때마다 VER를 바꿉니다. 입력하는 중에는 기다립니다. */
-const VER="2026-12-22.4";
+const VER="2026-12-22.5";
 async function fresh(){
   if(window.google?.script||fresh.at>Date.now()-60000)return;fresh.at=Date.now();
   try{

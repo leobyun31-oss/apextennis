@@ -489,6 +489,18 @@ try{S.key=localStorage.getItem("apex-key")||"";S.pin=localStorage.getItem("apex-
 if(location.hash==="#meet")cur="meet"; // 단톡방 글의 주소로 들어온 경우
 $("#fDate").value=today();tab(cur);score();all();door();load();
 setInterval(()=>{if(!S.dateTouched)$("#fDate").value=today();if(!document.hidden)load()},60000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){load();fresh()}});
+addEventListener("hashchange",()=>{if(location.hash==="#meet"){tab("meet");load();fresh()}});
+/* 브라우저가 예전 화면을 붙들고 있으면 새 화면으로 바꿉니다. 화면을 고쳐 올릴 때마다 VER를 바꿉니다. 입력하는 중에는 기다립니다. */
+const VER="2026-12-22.2";
+async function fresh(){
+  if(window.google?.script||fresh.at>Date.now()-60000)return;fresh.at=Date.now();
+  try{
+    const v=(await(await fetch(location.pathname,{cache:"no-cache"})).text()).match(/const VER="([^"]+)"/)?.[1];
+    if(!v||v===VER||sessionStorage.getItem("apex-ver")===v||S.writes||S.A||S.B||$("#sheet").open||/INPUT|SELECT/.test(document.activeElement?.tagName))return;
+    sessionStorage.setItem("apex-ver",v);location.reload();
+  }catch(e){}
+}
+fresh();setInterval(()=>{if(!document.hidden)fresh()},300000);
 }
 </script></body></html>

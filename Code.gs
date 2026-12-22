@@ -1,6 +1,6 @@
 /**
  * APEX 테니스 클럽 앱 (Google Apps Script)
- * 데이터는 이 스크립트가 붙어 있는 구글 시트의 회원, 경기, 설정 탭에 저장됩니다.
+ * 데이터는 이 스크립트가 붙어 있는 구글 시트의 회원, 경기, 설정, 참석, 정모 탭에 저장됩니다.
  * 계좌, 전화번호, 비밀번호, 회원 정보는 이 파일이 아니라 시트에만 적습니다.
  * @OnlyCurrentDoc
  */
@@ -8,12 +8,19 @@ const TABS = {
   members: { name: '회원', head: ['이름', '상태', '등록일시', '비밀번호(암호화)'] },
   matches: { name: '경기', head: ['ID', '날짜', 'A팀 1', 'A팀 2', 'A점수', 'B점수', 'B팀 1', 'B팀 2', '입력일시', '삭제일시'] },
   config: { name: '설정', head: ['항목', '값', '설명'] },
+  votes: { name: '참석', head: ['날짜', '이름', '참석', '게스트', '투표일시', '마감 후'] },
+  meets: { name: '정모', head: ['날짜', '상태', '추가 코트', '변경일시'] },
 };
 const KEY = { pin: '비밀번호', min: '최소 경기 수', account: '계좌', ask: '문의', code: '입장 코드' };
 const REST = '쉬는 중';
 const GUEST = '게스트'; // 명단에 없는 참가자. 한 경기에 세 분까지 들어갈 수 있습니다.
 const STAY = 2 * 60 * 60 * 1000; // 로그인이 유효한 시간 (2시간)
 const NAME_RULE = /^[가-힣A-Za-z0-9][가-힣A-Za-z0-9 ().]{0,19}$/;
+
+// 매주 정모. day는 월요일부터 센 날짜이고, 전날 오후 6시(CLOSE)에 투표를 마감합니다.
+const PLAN = [{ day: 2, start: 19, end: 22, court: 10 }, { day: 5, start: 11, end: 14, court: 2 }];
+const OPENS = 9, CLOSE = 18; // 그 주 일정이 올라오는 월요일 시각, 전날 마감 시각
+const HOUR = 60 * 60 * 1000, DAY = 24 * HOUR;
 
 /** 처음 한 번 실행합니다. 다시 실행해도 이미 있는 내용은 지우지 않습니다. */
 function setup() {
@@ -44,7 +51,7 @@ function doGet() {
 }
 
 /** GitHub Pages에 올린 화면이 보내는 요청. 아래 목록에 있는 함수만 부를 수 있습니다. */
-const OPEN = { enter, choosePin, getData, addMatch, deleteMatch, deleteTests, addMember, setMemberActive, deleteMember, setMinGames, resetPin };
+const OPEN = { enter, choosePin, getData, addMatch, deleteMatch, deleteTests, addMember, setMemberActive, deleteMember, setMinGames, resetPin, vote, cancelMeet, addCourt, removeCourt };
 function doPost(e) {
   const out = guard_(() => {
     const q = JSON.parse(e.postData.contents);
@@ -176,6 +183,42 @@ function setMinGames(pin, n) {
   });
 }
 
+/** 로그인한 회원이 자기 참석 여부를 정합니다. 마감 뒤에 바꾸면 표시를 남기고, 정모가 시작되면 받지 않습니다. */
+function vote(key, date, yes, guests) {
+  return save_(() => {
+    const me = checkKey_(key), meet = meet_(date);
+    if (!members_().some(m => m.name === me && m.active)) fail_('쉬는 중인 회원은 투표할 수 없어요. 관리자에게 복귀를 부탁해 주세요.');
+    if (meet.canceled) fail_('취소된 정모예요.');
+    if (meet.begun) fail_('이미 시작한 정모라 바꿀 수 없어요.');
+    guests = yes ? Number(guests || 0) : 0;
+    if (!Number.isInteger(guests) || guests < 0 || guests > 4) fail_('게스트는 네 분까지 적을 수 있어요.');
+    const word = yes ? '참석' : '불참', i = rows_('votes').findIndex(r => day_(r[0]) === date && String(r[1]).trim() === me);
+    const old = i < 0 ? null : rows_('votes')[i];
+    if (old && String(old[2]).trim() === word && Number(old[3]) === guests) return;
+    const row = [date, me, word, guests, now_(), meet.closed ? '마감 후' : ''];
+    if (old) sheet_('votes').getRange(i + 2, 1, 1, row.length).setValues([row]);
+    else sheet_('votes').appendRow(row);
+  });
+}
+
+function cancelMeet(pin, date, on) {
+  return write_(pin, () => saveMeet_(date, m => { m.canceled = !!on; }));
+}
+
+function addCourt(pin, date, n) {
+  return write_(pin, () => saveMeet_(date, m => {
+    n = Number(n);
+    if (!Number.isInteger(n) || n < 1 || n > 99) fail_('코트 번호를 숫자로 적어 주세요.');
+    if (n === m.court || m.extra.indexOf(n) >= 0) fail_('이미 있는 코트예요.');
+    if (m.extra.length >= 5) fail_('코트는 다섯 면까지 추가할 수 있어요.');
+    m.extra.push(n);
+  }));
+}
+
+function removeCourt(pin, date, n) {
+  return write_(pin, () => saveMeet_(date, m => { m.extra = m.extra.filter(x => x !== Number(n)); }));
+}
+
 /* ---------- 내부 함수 (끝에 _가 붙으면 화면에서 부를 수 없음) ---------- */
 
 function guard_(fn) {
@@ -294,7 +337,7 @@ function snapshot_() {
   const c = readConfig_(), v = parseInt(c[KEY.min], 10);
   return {
     members: members_(), matches: matches_(), minGames: isNaN(v) ? 5 : v,
-    contact: { account: c[KEY.account] || '', ask: c[KEY.ask] || '' },
+    contact: { account: c[KEY.account] || '', ask: c[KEY.ask] || '' }, meets: meets_(),
   };
 }
 
@@ -334,6 +377,39 @@ function matches_() {
     teamA: [String(r[2]).trim(), String(r[3]).trim()], teamB: [String(r[6]).trim(), String(r[7]).trim()],
     scoreA: Number(r[4]), scoreB: Number(r[5]), createdAt: stamp_(r[8]),
   })).filter(m => validDate_(m.date) && m.scoreA >= 0 && m.scoreB >= 0 && m.scoreA + m.scoreB > 0 && m.teamA.concat(m.teamB).every(String));
+}
+
+/** 이번 주 정모 두 번과 투표. 월요일 오전 9시 전에는 비어 있습니다. 시각은 모두 한국 시간으로 셉니다. */
+function meets_() {
+  const now = Date.now() + 9 * HOUR, today = Math.floor(now / DAY), mon = today - (today + 3) % 7;
+  if (now < mon * DAY + OPENS * HOUR) return [];
+  const set = {}, votes = rows_('votes');
+  rows_('meets').forEach(r => { set[day_(r[0])] = r; });
+  return PLAN.map(p => {
+    const at = (mon + p.day) * DAY, date = new Date(at).toISOString().slice(0, 10), s = set[date] || [], seen = {};
+    return {
+      date: date, start: p.start, end: p.end, court: p.court,
+      extra: String(s[2] || '').split(',').map(Number).filter(n => n > 0), canceled: String(s[1] || '').trim() === '취소',
+      closed: now >= at - DAY + CLOSE * HOUR, begun: now >= at + p.start * HOUR, over: now >= at + p.end * HOUR,
+      votes: votes.filter(r => day_(r[0]) === date).map(r => ({ name: String(r[1]).trim(), yes: String(r[2]).trim() === '참석', guests: Number(r[3]) || 0, late: !!r[5] }))
+        .filter(v => v.name && !seen[v.name] && (seen[v.name] = true)),
+    };
+  });
+}
+
+function meet_(date) {
+  const m = meets_().find(x => x.date === String(date));
+  if (!m) fail_('이번 주 정모가 아니에요. 화면을 새로고침해 주세요.');
+  return m;
+}
+
+function saveMeet_(date, change) {
+  const m = meet_(date);
+  if (m.over) fail_('이미 끝난 정모예요.');
+  change(m);
+  const i = rows_('meets').findIndex(r => day_(r[0]) === m.date), row = [m.date, m.canceled ? '취소' : '', m.extra.join(','), now_()];
+  if (i < 0) sheet_('meets').appendRow(row);
+  else sheet_('meets').getRange(i + 2, 1, 1, row.length).setValues([row]);
 }
 
 /* 시트에서 직접 고치면 날짜가 Date로 바뀔 수 있어 두 경우를 모두 읽습니다. */

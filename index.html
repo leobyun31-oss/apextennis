@@ -93,6 +93,11 @@ dialog{border:0;padding:0;width:min(680px,100%);max-width:100%;max-height:92vh;b
 footer{background:var(--paper);color:#333;padding-block:32px 48px;font-size:14px}footer .in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}footer .text{font-size:14px}#bye{margin-left:auto}#lock:not([hidden])+#bye{margin-left:0}#lock{margin-left:auto}
 @media(max-width:640px){.sides,.guide section{grid-template-columns:1fr}}
 .bd{display:inline-block;font-size:13px;font-weight:600;line-height:22px;letter-spacing:0;padding:0 9px;border-radius:9999px;background:var(--paper);color:var(--ink);margin-left:6px;vertical-align:.18em}
+/* 정모 참석 */
+.mb{text-align:center;align-content:start;gap:16px}.mb h3{font-size:28px;letter-spacing:-.03em}.mb .sub{margin:0}.mb .big{font-size:56px;line-height:1.1;font-weight:600;letter-spacing:-.03em}.mb .big small{font-size:17px;font-weight:400;color:var(--mute);letter-spacing:-.02em;display:block;margin-top:4px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}.yn button{border-color:var(--line);color:var(--ink);min-height:50px}.yn button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.mb dl{text-align:left;border-top:1px solid var(--line);padding-top:16px}.mb .adm{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px;justify-items:center}.mb .adm .add{margin:0;width:100%}.mb .adm input{text-align:center}.mb.off h3,.mb.off .when{text-decoration:line-through;color:var(--mute)}
+#p-meet .pin{margin-top:32px}#meetMsg:not(:empty){position:sticky;top:60px;z-index:4;width:fit-content;margin:0 auto 12px;background:var(--paper);border-radius:9999px;padding:8px 20px}
 /* 첫 화면 */
 #door{min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:44px;background:#000;color:#fff;padding:32px 20px;text-align:center}
 #door img{width:min(200px,52vw);height:auto;display:block}
@@ -102,10 +107,13 @@ body.out{background:#000}body.out>:not(#door){display:none!important}
 <div id="door" hidden><img alt="APEX Tennis Club"><form id="doorForm"><input id="who" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="회원 이름" placeholder="회원 이름" required><input id="code" type="password" inputmode="numeric" autocomplete="off" aria-label="비밀번호, 처음이면 입장 코드" placeholder="비밀번호 (처음엔 입장 코드)" required><button class="main">들어가기</button><p class="msg" id="doorMsg" role="status"></p></form>
 <form id="newForm" hidden><p id="newText"></p><input id="newPin" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" title="숫자 네 자리" autocomplete="off" aria-label="새 비밀번호 네 자리" placeholder="숫자 네 자리" required><button class="main">정하고 들어가기</button><button type="button" id="newBack">뒤로</button><p class="msg" id="newMsg" role="status"></p></form></div>
 <div class="bar"><div class="in"><span class="name"><span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAAFcBAMAAACAcZ6HAAAAMFBMVEX///////////////////////////////////////////////////////////////9Or7hAAAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAAFbVJREFUeNrtXWtwJNV1/np6Rs/FaS0sC8nKmRWsHYLRimXjgKnaVYoUdlwJEk5RJHGclSEVJ04cKRUnduFgyWBvFdiwwlRcjtcpiQrEzoRCcsAVEx5SYhvbCSABCQHCaoRYbJ6arn3oNTN98qPf3afvdPfMdO+POT80o+nXN+ee+91zzj33DtCSlrQknkg9ZxykzNX3r66urr78tavOJFQfeoBMeXj4jFHVzeSQ6q1nBqrsDLnlvjMBlTxHXnnoDOh/U+SXu1OH9SkGFWlj9X7ZOq8//6fGm/97YFXN7L56QP+vsmc5VcNa0NXz0lUKAGD7FUX9g/9OtQmv0UH8o6NfGrY2liKqnA7hH1wsdicREW2kCOuQHxWQ0fU1mbKy/sfHr8V01TVERLSV933eRUREI2mNhaWgxhonIjpVz63ruLZTAYB9zJE8AHTm09GWbtpb/gPtegedTZMdGBs6qB9YSwVWrwHrFd+AZlA/DaQB6wgRrc8Qlb0HOojoRSKi6TSGwxIRzfYTkddN7iei4ak6+2LsfkhEWj5LRPOeIzNEmziLiCopwOrXjXrGZ9pyiWgFWWL0mJBpzQP9RFXFp8YRnT6SNy6pRESDOke5KWIvUUUB9hLRicRhtZHeB6WiVylH9GbtSGW47jJ72pRXKUWiRWPErCY+Ju4B8CQATAM5l1ujANMAtHkgM5w0rAEAkwDwlAeWrECnjFnjrERljkjLG0am5d2tq/P+u4joO0nDKpq+g+zpiv2mpXfV0RXjNqKsABoAQFs0/CtDeoC3AABbddy+Hlj62EIeWHlA74AEIJswrAyAd/S3KnCp48ggoEfU2jIgp+A0k/6yDPS4u+iipcZMCtpS9bcLbliKCcs8niQsCdbT/UmQZRuWkiysHlsbJR9eW02Skry21KB0lJKatsJICrZFITShJA/L8dgeiypMvKp9XE0WVgkWtyt8rK+DTBiWZuPZHQQrBW05bCvv5ohly8tS0jF52YJVdBxZNGFJedPJSLYRz7FgLTiOzJtqygyYTkZysKqqeW1mwD3+LAM7LI5NGpam6j4XkMlboyOguzu6l9XmG5gS4K1FQM5D9/Q0D6yMYhzA00nDmgYwbCil6qSBKpAdAIBr4VZjIrCKAD5uPN2VpyyrBt5BIPk8ZScRrRtpo1e8odorRlSdfCYpR3qqRvblwIf0iKzDxJ14oEgjQBeR5o6dd+nx7F4iWkke1qiezR3yJU/bdP3NpTPv00tEm8AC0UmP41okOokc+dSYiLQTEQ22Mzm/UaKK0q+jTlykIhEtH2TS79uIaGIuHdPSJxPLC4xOskRUTm0GttuYq3jGd8SYF64oacDS5+1IG2R7Q0qzBTCnhBnKzOqwJtKB1UnCac5yPS1Rx7Ub82bYz8r/IiXpJSKq+jnzYkqJSw3qWmCn8NuLRD7uT1Lex1UcZPXKqcH0YBnzrE8wqI4jRTEo9QVbNe/Xa3+qA2nCMgm9/DU9wN9xVOdYuqfOZoifr1EBIPeSkXAovf24un3/bmO8ef38tMzKKPj5Za7arTzgOidJd8u0nt/3o6qOGJZXThzWu+k5452vOlD7C0Ohc8lPVk9ZroPk0VflC8Ypv+Cf9G+2yCUHNX2o5EC1OWKespB8PUu3q7rm7G8alYr09n1588M/IM9MYwIEcWgawNZOK/mw5yNn71PoqaWClVNq3wCAuxJ1nCVdO//u/KynR/ETbcwBO+aEX5veOK4m8uSydIwdiZpWv25Jw0IGocTrWfQWKtcMbz3t3Gx6oNqGY5hfvKRNPF/esJi/F51jxB7t+eS0NaQPMvkwvliCWZtQ7SOXKFmfvp2P8r/K9otKyvSQ2+BPG0mXHnopH0qpCdPDuDfdbVBEUrVlfBfLEJ1mcydaQhQxyj6ty1/c1p1kbXNA2wz5039yknmuDt6SF5hkaZIUcYClh3auSL0/wVUsMyw99HM13wZFPJsAqixvMHp7zTMtm0x+fpcOa5q17jWWIigBihhn6WGbEbkqKVGEVGK9h1Fis8uGEk83HVYnSw+SGSe+yppcNSV66DBj6rQoYkb0dH/KtE3/dCUZejjJtlV6FLGL9R5kOzOyxrr9zV5bMyqiByLfCohkKCKAHg45EklpUEQnGypb9MCZ3RFWiYl5D0EU0ZsARcwJvAe6Iy2KyIqovNKRFkXsEln1SaM/BFDEYLO9B6/5bjPBjrKHu3glNpwe1nguUwKUmWn2IspOlhoNelizTG8lYYo4yA4kHTaXzYgoYqK59LDJ08Og+21yFJHjb++IhNrToAi+MVxcxufjmutFCOlhUpAM6SLSXjp8XXNs3qipOR1ED8HJHOnbN/Y0rR92sd5DpuhkpcTzpUGDSKfbykPMIzSY4hdYUjroBtub9JRKG+89eLjMoIjFxGC9m6WHnGfdfl1TKnGEH9nO8oIdSjRfatLDWi0u0/vrG0nB6mK9Bz9YmYiqd/tZSurb/8eFLzWLHoK9B9uDfsHXD+Xrb3uM6MVPN15b/HB70M9lu+71qGr7Bx9dIqKXb1CaRg8rLD1sCS58/00lIqLq4aaMPr0ieghcpizteVQ3vhcvTZUePJoyIsfKF5vUD40h+BTrPQR46efcb9S4NEtVQfQgFYNjGvlPDFDa3zbde+DpgYsAdz5upCTe+oj7mzTS8iWeHvYG1Vpn/8xMlLyY91jbSvPpYSaAHn7J3LNPe8ilnLOPloRkEtN7GGODC++uP7Klqoproz7590oNzkVMsT2Oz1zteNwqXLw2rCXWRQ+nw0RCl5cCzKrxrlg3O/vERkIftVA94etzow12xQ6x9MAkSmR7L8/v+m+zrbG5CEP7mzW5TLa3Pb03OJfYqGitnaUHfyS0w9rLU+PLc2caGq3x9ODjsvaFWjt49jc0XcnPz3vp4T1Wcl77qljt882kB4+rs7NYe7dT0dAelx5mhfSw0y7Ute1KvjuKIxSLHrwDstvVcejK3rF251y5eRQhzD0YYM+1Uf3AHrCLvlxEtoaTXTc9uCKhnN0Hn7dOuIKreJmpGZKEFb5mrc3hPTj2Hv6ZZTZXlrj6oL0No4ia3oNs79O8mfc2cr5muBuTHkhADxUFkO70LsFwjpjTTfIiatLDp3xLMJxnnGqSF2HQwwBLD9PAlfYE5xc4ffLfsl6KEHoP2gDOI4YanNY3wg4ZJxtDD6+w9LCB7ALTCV2JgGdZiqg0hR7M1KRjA/DyAMRZVbc7MlwfrBl2za+ZT/4t0a7fQ6J5qfpqZANK2/TgouwwrH/xX2tQxHeaQBHC4GLTZvfXuGxrkWW8RtTIBk4teZaysQ8ZFxXATddPD+t8atKWsQipugYEGh38nMSCB9X3Y2QuyvXTwzD7OHuADvI250QlaCP10oP3i13iWfc3XCMrNsg2QXyKkEU1RpY8WCuHyNcvbTSYHmQ3KsHtM8Jyjnxj6aHbvaB0sGZ+usEUEaDtQy5Y/yG6Qy9fSViqq4xe6D3U6oXOIf3VhnoRvaLggkJ1c2EZWkyK0C2jrAjoodbPXwyJivaeqYceTgnooVyrNzWBIgK8B6eyJmv2GmFBaL5x9NAVjrI8XkS+cRQhLOMhItJGQnebxlGEYN2MIWF2osiJxq84FNFfq/K1Gso0hBQx1ijvodeGFS6RcLCxFCGsfOX4LEACFkksxKSIXlHla4RuFEARcQvgxkXV71Eq/UZFPDMb1XsQuUqRFgDvErFy1DL6TjaFbhfGb0Q1Un4Mi7rS5oDIDY/WtWdCzTaEEz5oOWCiWo/+DUdCRWuhyJn33yJ+yY7aqer66CEbR1lBmbtDMShilLWHbQGrU0LdzGunQorg9xqRVhUA0B5QzC0xekgidY/x1Taj7YnRrffCt1zdWjnx2wCA09si00OQTEbrPrLoXlF28TsgRBV5bmRKdLeRqFQTJJF/7OIS0d2eCW1bWWGWp3qOGhFWm4gGWENlN/UQW/QPo6LC1qIIcz5ij+YlTkpjSHTD2Wj8FyBx1s51Rb0h14jizVQ+FwOWcIhpVxpAD/EWehxpAEXMNMISAiMTv6yEIgi5HNzVFLpgOQ6sttdFlufv+cyOUtqFgltQLFTY2i+6J1rSkpa0pCUtaUlLWtKSlrSkJS1pSUtSEV/GRvpr/fdKtj7PnJ057Pq3tHqsWPSf9Vnif/GEblMBQDqs6ser7gxe2y36WeptzLXmTAFbDJDzZ1K/da0PeykokZXXT7DyZwOu68ZFib1+/hpdssyzqt9VPLCKNZLBvWxKXi6RYHXSuGgGJcs+7vWBaLCy7BRut0gf0oIgdRgAi95QIsGyJ1sGGX2w0832g9fDw3L/GExtWL1MhYcsrPqwKwqqEWDRXZFgZZm09S7zpAHAn5e3c5yZkQg880klCitVJkxOsFvxRuN1c5G74ogw1R2oLafqa2uL6YtWP5zmUDlveSoKrHIkWBa1Wa24zb1Jo6cRs3kHd0Zpl+xElLM1k33aho03txqvGyp3/jbnt1MiaMuhW6m2tuye9YynHxp4Pdq6yvnPWBQFRJtVXzeVcpH+Yv78j8YrfSbAjD3aeq6vr6+vr++C33mMmVAytbXW4xXHnawpy2EXwb7KonKPsqcDYVnDlvSn/i9hmrywILHLNZhkxQUWHUG9ywPLMcZ+zGdcoWBZCig7CcNyW9y21aa/GASfHQhhJfctxum4sIpDs2MAbjH++Rl/stHiz5UCnAhGW5YnpEXSlt0wrzrcOH5gMd2HyZmALcU5WG1ehyQcLKuAtWK3oT1EuhpR1u9Ms8a4c2GY5iibrTgYzV0fNR86Yf1yxQvC7lEx4VfCaMsaRiejacvS8vGc3/1yaetX9JctvGl8kVAKmDFelWja2jJdgfMuNz+Z52EZFve29ZPKoXh+IWbQNW62orla70dgYWWMcfMBmO7FZVEeE1FbeN574QQPK6cfp2nAUPCOZsKqeFyrjXkelkGm2iLwmPFJPsJj1KiteLP734fBw7rBcFth/V63NFxHwF6zjsDN6a7qzKzf4l8GUFb1Jvn4ZO3HXxqgrdx17sfe772wOuEcmdeXAxxM5yh+hN2Xl+WtcY8XHuQ058VOp0sBGZ9p6V7LTPjx1yS3xchtuqY6VRdw3V6nO9PNbq7PaSsbNCaGKEcbDQpoMj7T2nL8tT4MSjs5vOU422Metd/+TVCmq+hayVbivNgco60Zb9lnBG3Z0YinaNTWVs64bEp/mQxJqBebHBJnja3tJFeCYJkWbxD8nIv5A+U91r4GT8bhNosX24KeM+R2Zro5h9HbiGffVPRHPhEasa32ipM5d7hjIljkYFWPHTt27NjqqiNQqtYK9jVGHweCfyHCk5uwrLnIRGW5MFF1ACxurx/Hyi/3/hyWbWUVl8UD09ECmq/UOiHjh9XhgCK5WN4aE3ea7KMY1Ds3YXTQ5VAevZ+ky593ASG/h3G185/LRbHYli8TPhmqEWf9iaSay/w8rT3I8faCrtDKHZYe/1J/XflFB6ygUvnKDlsXmWN6n6u5bqDLnU14dm+UhNp6GG1NIoa2RqlGbkFUDO1clZALAT00LLkUvKuE2RP3BF9dOxNRuSIOw3cqHo/nVj8sQVq5ZvqxfN1iHFjmVmbrppa6lOChXESUfCO+MMB3sBqNaFnzdHfgfE5buIUqTMf4yReD+n0NWJdY7G/luk576fRc0dfyE2pFD+lo6cmnl1TEk1vs3PKYMaJ0ep8kXCwx4dPWYhiWPBUuMzLpoIFZ3n3g5RVx5BMP1gEH/1h0v16DQgJYqYGwFpxrxg+xboQnlRtMqKFgSWFgdbgspMs7B5R1Wfy/uhpXuWLYSHPNotHyQTM8nNTNXnHNHrhHJ+9WaXu9lhhJW6d90wWK33k45elyLlov8kvpur0/lhUJlmihUZenl3cSM42RC5i2aPNmgBsGa9QzPyAtuD/IOB3jt7zpzWWTUBtsWfKkJ5dkeQ/GkYzTffANytPu7GU4kUI4D+Yb64e4f2y++UP7rKmgSK7fw+qReEvQiFP+0pQ5X4BkrM9nFo92ER881gkrxxj4AVccm3EE9H5Y5idhF8WFFHNSE3fYn1mteL0J69zALEJlObSHGkXuMW8/ycwedAx63IeR4ChgtpGN2M6RlL8IYS54S5N+N6GGgxU47q+JKD3ncTtlQd1Up/vUOnvimtt58OS0ptwRkNndTggcboM7GqKtroCap15H8JAFyp/QP36TC7WuV0i1KbLyGRUoQXpTBEv7DJP2UwFzsrmiP4+kl9znvPZHEkgFFA0taUlLWtKSlrSkJS1JSToKhUKh8E/3AplCoVAoFAaAzD9PApAKdwFof2QQQEdhAMCHvwcA0u8uvXOfIxyw/pceMerDM4V7AOQeGQPwgUKhUPhS5Div16qpz1r1oTJtApBpBUA3rQA4i4YBjFYB4H1ERD+17/Cb5u9RyKZ3LNMJAO00beX/fhDoeAd8vrq6qmJpaQkAtKWlpSUVILSNAXrVCuF8WBMQBEB6EE8+qm63sz0P4p2ncdGEeQEAqKp1WMVTTz2NK6PmXDJ9+0ar+/p2A1l6dfvu7T0AMkTHAZme1eOESaDX1lY7rSv4VbvIcYg2BjIfpTHzAgByacXWVlXB9vE4W4sOVY3gx4xQMkSaYsNadzViN03DUcMlzdEggMMIhAWgM3D7mYwImN8iJccmV+2eDIDqaC7Ig+vzAG5igiD7ZsG7BmZCqM2+0UuOqds7pXtcYRg+4TQU2Y7vAuu4aAfmAw5lwyRY/g70xjgAdEyPjJg/1/PEDRcrZ9knbaLj4aNfcdy3htlIX1dxfSWWbSl2YH0CQIZWttFp07bGxmnCYfL4GJH2gtXsZznKNdy21eYgiOP1NCKopBo74q2pndbU9ZfxV6rjpHs/B+m93w//rVeXivj54fiw1OMX7r/soGFBY9IRE8vaYle/E/vhC+/AxYplalaH8OVSVQDQ9u//9Yulu+vQVnVpacnIv+Hb+LCd/IL7J7SOfXpUMnNmZQwziQgJQMborsXS0vOL58SAJRkdSXIwxuZs1rKfH2Gf54pvWhV5VfU8H8Vo6jkAcli2PpnNNIQgAPy5/bY86fwOtwCQrEdWp9vHgMz3XDdabMsDNzhgDcfYTGpIryGSS8f7LujrU4AMnQDkktkTgW5yDD7Ve3dvn7HLJXdR5YYL7qQJQKbXLrts3z4Ae+n5vov0eodD1b6+vg/E2SjOgmWm6DJ0EsAhG1amVBoGMFoBsI1IKzlW8WUWzJ9bkK3ii5y9OMCYQbwneiMqkmcI0v8v2B9ow4p14toUJIU+axvSb6gAPTTrvLh8DYDKNfYj3hiNzvL/+XW9J99OAKR5QLt9A8D67RsAyrfNA/jhN5YB/Nt5ALQb/+vSn/uxw9pef++tePNmANo3AFLfBQAPfvLXSt9aBoCf3AbgnaNqy+FuSUsA4P8B8SHE91Y1IU0AAAAASUVORK5CYII=" id="logo" width="300" height="348" alt=""></span>APEX Tennis Club</span><span class="live" id="live"><i></i><span id="liveTxt">기록 연결 중</span></span></div></div>
-<nav aria-label="메뉴"><div class="in"><button type="button" data-t="rank">순위</button><button type="button" data-t="add"><span class="x">경기 </span>입력</button><button type="button" data-t="log"><span class="x">경기 </span>기록</button><button type="button" data-t="pair"><span class="x">추천 </span>대진</button><button type="button" data-t="members">명단<span class="x">·관리</span></button><button type="button" data-t="guide"><span class="x">클럽 </span>안내</button></div></nav>
+<nav aria-label="메뉴"><div class="in"><button type="button" data-t="rank">순위</button><button type="button" data-t="meet"><span class="x">정모 </span>참석</button><button type="button" data-t="add"><span class="x">경기 </span>입력</button><button type="button" data-t="log"><span class="x">경기 </span>기록</button><button type="button" data-t="pair"><span class="x">추천 </span>대진</button><button type="button" data-t="members">명단<span class="x">·관리</span></button><button type="button" data-t="guide"><span class="x">클럽 </span>안내</button></div></nav>
 <main class="in">
 <div id="p-rank"><div class="note" id="testNote" hidden></div><div class="mvp" id="mvp" hidden></div>
 <div class="top"><div><h2><span id="rankTitle">개인별 순위</span><span class="cnt" id="rankCnt"></span></h2><p class="sub" id="rankSub"></p></div><div class="opt"><select id="year" aria-label="연도"></select><div class="seg" id="period"><button type="button" data-p="0">연간</button><button type="button" data-p="1">1분기</button><button type="button" data-p="2">2분기</button><button type="button" data-p="3">3분기</button><button type="button" data-p="4">4분기</button></div></div><div class="opt"><div class="seg" id="mode"><button type="button" data-m="p">개인별</button><button type="button" data-m="t">팀별</button></div><input type="search" class="find" id="find" placeholder="이름 검색" aria-label="이름 검색"></div></div><div id="rankBody"></div><p class="sub" id="rankHint" style="text-align:center;margin-top:20px"></p></div>
+
+<div id="p-meet" hidden><div class="head"><h2>정모 참석</h2><p class="sub">매주 월요일 오전 9시에 그 주 수요일과 토요일 정모가 올라와요. 수요일은 화요일 오후 6시, 토요일은 금요일 오후 6시에 마감합니다.</p></div>
+<p class="msg" id="meetMsg" role="status"></p><div id="meetBody"></div><div data-pin></div></div>
 
 <div id="p-add" hidden><div class="head"><h2>경기 결과 입력</h2><p class="sub">팀마다 두 분을 고르고 게임 스코어를 맞춰 주세요. 승패는 자동으로 정해집니다. 게스트가 뛴 경기도 회원의 기록과 순위에 반영돼요. 본인이 뛴 경기만 입력할 수 있고, 잘못 넣은 경기는 관리자가 지웁니다.</p></div><div class="note" id="gate" hidden></div>
 <form id="addForm"><label class="date">경기 날짜<input type="date" id="fDate" required></label>
@@ -115,7 +123,7 @@ body.out{background:#000}body.out>:not(#door){display:none!important}
 
 <div id="p-log" hidden><div class="top"><div><h2>경기 기록</h2><p class="sub">최근 경기부터 보여 줍니다. <span id="logHint">삭제는 관리자만 할 수 있어요.</span></p></div><select id="logFilter" style="width:auto;min-width:180px" aria-label="회원별로 보기"></select></div><p class="msg err" id="logMsg" role="status"></p><div id="logBody"></div></div>
 
-<div id="p-pair" hidden><div class="head"><h2>추천 대진</h2><p class="sub">오늘 나온 분을 고르면 올해 기록을 바탕으로 실력이 비슷하게 맞는 복식 대진을 짜 드려요. 누를 때마다 새 조합이 나와요.</p></div>
+<div id="p-pair" hidden><div class="head"><h2>추천 대진</h2><p class="sub">정모 날에는 참석으로 투표한 분이 미리 골라져 있어요. 오늘 나온 분을 고르면 올해 기록을 바탕으로 실력이 비슷하게 맞는 복식 대진을 짜 드려요. 누를 때마다 새 조합이 나와요.</p></div>
 <div class="opt"><b id="attN"></b><button type="button" class="text" id="attAll"></button></div><div class="att" id="att"></div>
 <div class="opt"><select id="guests" aria-label="게스트 수"></select><select id="games" aria-label="경기 수"></select><button type="button" class="main" id="make">대진 만들기</button></div><p class="msg" id="pairMsg" role="status" style="margin-top:12px"></p><div id="pairBody"></div></div>
 
@@ -128,7 +136,7 @@ body.out{background:#000}body.out>:not(#door){display:none!important}
 <div class="meet"><div>매주 수요일<b>19:00~22:00</b>10번 코트</div><div>매주 토요일<b>11:00~14:00</b>2번 코트</div></div>
 <section><h3>장소와 주차</h3><div><dl><dt>장소</dt><dd>반포종합운동장 테니스장</dd><dt>주차</dt><dd>가능하지만 자리가 협소합니다. 일찍 오시면 가능합니다.</dd><dt>요금</dt><dd>5분당 150원</dd></dl><p>비가 오면 취소 문자를 받는 즉시 카카오 단톡방에 진행 여부를 안내합니다.</p></div></section>
 <section><h3>회비</h3><div><dl><dt>입회비</dt><dd>없음</dd><dt>월회비</dt><dd>60,000원, 전월 15일까지<br>예) 1월 회비는 12월 15일까지</dd><dt>게스트비</dt><dd>1회 10,000원</dd><dt>계좌</dt><dd id="cAcct">불러오는 중</dd></dl><p>회비는 코트 대관료, 볼 구입, 행사비, 그 외 기타 비용으로 쓰이며 사용 내역은 연말 송년회 정기총회에서 공지합니다. 개인 물은 각자 지참해 주세요.</p></div></section>
-<section><h3>함께 지켜 주세요</h3><ol><li>참석 여부는 전날 오후 6시까지 밴드 일정에 표시해 주세요.</li><li>지각이나 불참 시에는 미리 알려 주세요.</li><li>게임은 대기 순번에 따라 고르게 배정합니다.</li><li>볼 줍기, 네트 정리 등 코트 정리는 다 함께 합니다.</li><li>실력과 관계없이 서로 격려하는 매너 테니스를 지향합니다.</li></ol></section>
+<section><h3>함께 지켜 주세요</h3><ol><li>참석 여부는 전날 오후 6시까지 이 앱의 참석 탭에서 투표해 주세요.</li><li>지각이나 불참 시에는 미리 알려 주세요.</li><li>게임은 대기 순번에 따라 고르게 배정합니다.</li><li>볼 줍기, 네트 정리 등 코트 정리는 다 함께 합니다.</li><li>실력과 관계없이 서로 격려하는 매너 테니스를 지향합니다.</li></ol></section>
 <section><h3>연간 활동</h3><ul><li>클럽 자체 대회: 상·하반기 각 1회</li><li>타 클럽 교류전: 연 1회</li><li>신입회원 환영회, 연말 송년회 정기총회</li></ul></section>
 <section><h3>운영과 호칭</h3><div><p>모두 동등한 위치에서 오로지 테니스만을 위해 모인 클럽이라 회장, 총무, 경기이사 같은 운영진을 따로 두지 않습니다. 연간 대회 때 필요하면 대진표 작성을 회원분들께 요청드릴 수 있습니다.</p><p>모든 회원은 ‘이름 + 회원님’으로 부르고, 공식적인 자리에서는 존칭을 사용해 주세요.</p></div></section>
 <section><h3>문의</h3><p id="cAsk">불러오는 중</p></section></div>
@@ -141,8 +149,8 @@ body.out{background:#000}body.out>:not(#door){display:none!important}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),today=()=>iso(new Date());
-const S={members:[],matches:[],min:5,q:"",period:"0",mode:"p",year:today().slice(0,4),filter:"",key:"",pin:"",edit:false,ready:false,fail:"",ask:null,A:0,B:0,dateTouched:false};
-const TABS=["rank","add","log","pair","members","guide"],PICK=["a1","a2","b1","b2"];
+const S={members:[],matches:[],meets:[],min:5,q:"",period:"0",mode:"p",year:today().slice(0,4),filter:"",key:"",pin:"",edit:false,ready:false,fail:"",ask:null,A:0,B:0,dateTouched:false};
+const TABS=["rank","meet","add","log","pair","members","guide"],PICK=["a1","a2","b1","b2"];
 const GUEST="게스트",isGuest=id=>id===GUEST||/^게스트 \d$/.test(id); // 게스트는 경기에는 남고 순위와 개인 기록에서는 빠집니다
 const nameOf=id=>S.members.find(m=>m.id===id)?.name||id;
 const active=()=>S.members.filter(m=>m.active!==false).sort((a,b)=>a.name.localeCompare(b.name,"ko"));
@@ -154,11 +162,11 @@ const call=(fn,a)=>window.google?.script?.run
   ?new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a))
   :fetch(API,{method:"POST",body:JSON.stringify({fn,args:a})}).then(r=>r.json());
 const run=async(fn,...a)=>{let r;try{r=await call(fn,a)}catch(e){throw{error:"연결하지 못했어요. 잠시 후 다시 시도해 주세요."}}if(r?.error)throw r;return r};
-async function write(fn,...a){S.writes=(S.writes||0)+1;try{apply(await run(fn,fn==="addMatch"?S.key:S.pin,...a))}catch(e){if(e.badPin)relock();if(e.badKey)door(e.error);throw e}finally{S.writes--}}
+async function write(fn,...a){S.writes=(S.writes||0)+1;try{apply(await run(fn,fn==="addMatch"||fn==="vote"?S.key:S.pin,...a))}catch(e){if(e.badPin)relock();if(e.badKey)door(e.error);throw e}finally{S.writes--}}
 function say(sel,t,err){const e=$(sel);e.textContent=t;e.classList.toggle("err",!!err);if(!err)setTimeout(()=>{if(e.textContent===t)e.textContent=""},4000)}
 
 let cur="rank";
-const PIN_TEXT={members:"명단을 고치거나 경기를 지우려면 관리자 비밀번호를 적어 주세요."};
+const PIN_TEXT={meet:"코트를 추가하거나 정모를 취소하려면 관리자 비밀번호를 적어 주세요.",members:"명단을 고치거나 경기를 지우려면 관리자 비밀번호를 적어 주세요."};
 function tab(t){
   cur=TABS.includes(t)?t:"rank";TABS.forEach(x=>$("#p-"+x).hidden=x!==cur);
   $$("nav button").forEach(b=>b.dataset.t===cur?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
@@ -262,10 +270,60 @@ function player(id){
 $("#sheet").onclick=e=>{if(e.target.id==="sheet"||"close" in e.target.dataset)$("#sheet").close()};
 document.addEventListener("click",e=>{const w=e.target.dataset?.who;if(w)player(w)});
 
+/* 정모 참석. 일정, 마감, 취소는 서버가 정한 값을 그대로 보여 줍니다. */
+const WD="일월화수목금토",dow=d=>new Date(d+"T00:00").getDay(),mdw=d=>`${+d.slice(5,7)}월 ${+d.slice(8)}일`,LINK="https://leobyun31-oss.github.io/apextennis/#meet";
+const courts=m=>[m.court,...m.extra].map(n=>n+"번").join(", ")+" 코트",when=m=>`${m.start}:00~${m.end}:00, ${courts(m)}`,dueDay=m=>WD[(dow(m.date)+6)%7]+"요일";
+function tally(m){
+  const on=active(),vs=m.votes.filter(v=>on.some(x=>x.id===v.name)).sort((a,b)=>a.name.localeCompare(b.name,"ko")),yes=vs.filter(v=>v.yes),no=vs.filter(v=>!v.yes),g=yes.reduce((n,v)=>n+v.guests,0);
+  return{yes,no,g,n:yes.length+g,rest:on.filter(x=>!vs.some(v=>v.name===x.id)),mine:vs.find(v=>v.name===S.me)};
+}
+function meet(){
+  const box=$("#meetBody"),f=document.activeElement;if(box.contains(f)&&/INPUT|SELECT/.test(f.tagName))return;
+  if(!S.ready){box.innerHTML=waiting();return}
+  if(!S.meets.length){box.innerHTML=empty("이번 주 일정을 준비하고 있어요","월요일 오전 9시에 수요일과 토요일 정모가 올라와요.");return}
+  const who=l=>l.length?l.map(v=>esc(v.name)+(v.guests?` <small>+게스트 ${v.guests}</small>`:"")+(v.late?`<span class="bd">마감 후</span>`:"")).join(", "):"없음",rest=active().some(x=>x.id===S.me);
+  box.innerHTML=`<div class="sides">${S.meets.map(m=>{const t=tally(m),me=t.mine,d=m.date,open=!m.canceled&&!m.begun;
+    return`<section class="side mb ${m.canceled?"off":""}" aria-label="${WD[dow(d)]}요일 정모" data-d="${d}"><div><h3>${WD[dow(d)]}요일</h3><p class="when">${mdw(d)}<br>${when(m)}</p></div>
+    <p class="sub">${m.canceled?"취소된 정모예요.":m.over?"끝난 정모예요.":m.begun?"정모가 시작돼 투표가 끝났어요.":m.closed?"마감됐어요. 지금 바꾸면 ‘마감 후’로 표시돼요.":dueDay(m)+" 오후 6시에 마감해요."}</p>
+    ${open&&rest?`<div class="yn"><button type="button" data-v="1" aria-pressed="${!!me?.yes}">참석</button><button type="button" data-v="0" aria-pressed="${!!me&&!me.yes}">불참</button></div>${me?.yes?`<select data-g aria-label="함께 오는 게스트">${[0,1,2,3,4].map(n=>`<option value="${n}" ${n===me.guests?"selected":""}>${n?`게스트 ${n}명과 함께`:"게스트 없음"}</option>`).join("")}</select>`:""}`:""}
+    ${m.canceled?"":`<div class="big">${t.n}명<small>참석${t.g?`, 게스트 ${t.g}명 포함`:""}</small></div><dl><dt>참석</dt><dd>${who(t.yes)}</dd><dt>불참</dt><dd>${who(t.no)}</dd><dt>미투표</dt><dd>${t.rest.map(x=>esc(x.name)).join(", ")||"없음"}</dd></dl>`}
+    ${S.edit&&!m.over?`<div class="adm">${m.canceled?"":`<form class="add"><input type="number" min="1" max="99" placeholder="추가할 코트 번호" aria-label="추가할 코트 번호" required><button class="main">추가</button></form>${m.extra.map(n=>`<button type="button" class="text" data-out="${n}">${n}번 코트 빼기</button>`).join("")}`}${m.canceled?`<button type="button" data-off="">정모 다시 열기</button>`:S.ask==="c:"+d?`<span>${mdw(d)} 정모를 취소할까요? <button type="button" class="text" data-off="1">정모 취소</button><button type="button" class="text" data-no>아니요</button></span>`:`<button type="button" class="text" data-ask="c:${d}">정모 취소</button>`}</div>`:""}</section>`}).join("")}</div>
+  ${S.meets.some(m=>!m.begun)?`<div class="act"><button type="button" id="share">단톡방에 올릴 글 복사</button></div>`:""}`;
+}
+function shareText(){
+  return"[APEX 정모 참석투표]\n\n"+S.meets.filter(m=>!m.begun).map(m=>{const t=tally(m),h=`${mdw(m.date)}(${WD[dow(m.date)]}) ${when(m)}`;
+    return m.canceled?`${h}\n이번 정모는 취소됐습니다.`:`${h}\n참석 ${t.n}명${t.g?`(게스트 ${t.g}명 포함)`:""}, 불참 ${t.no.length}명${t.rest.length?`\n아직 투표 전: ${t.rest.map(x=>x.name).join(", ")}`:""}\n${m.closed?"투표는 마감됐습니다.":dueDay(m)+" 오후 6시에 마감합니다."}`}).join("\n\n")+"\n\n투표하기: "+LINK;
+}
+async function copy(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();return ok;
+}
+async function meetDo(text,fn,...a){
+  if(S.voting)return;S.voting=true;S.ask=null;document.activeElement?.blur();$$("#meetBody button,#meetBody select").forEach(b=>b.disabled=true);say("#meetMsg","저장하는 중이에요.");
+  try{await write(fn,...a);say("#meetMsg",text)}catch(x){say("#meetMsg",x.error,true)}
+  S.voting=false;meet();
+}
+$("#meetBody").onclick=async e=>{
+  const b=e.target.closest("button");if(!b)return;const x=b.dataset,d=b.closest("[data-d]")?.dataset.d,m=S.meets.find(y=>y.date===d);
+  if(b.id==="share")return say("#meetMsg",...(await copy(shareText())?["복사했어요. 단톡방에 붙여 넣어 주세요."]:["복사하지 못했어요. 다시 눌러 주세요.",true]));
+  if(x.ask){S.ask=x.ask;return meet()}if("no" in x){S.ask=null;return meet()}
+  const day=d&&WD[dow(d)]+"요일";
+  if(x.v)meetDo(`${day} ${x.v==="1"?"참석":"불참"}으로 저장했어요.`,"vote",d,x.v==="1",x.v==="1"&&tally(m).mine?.guests||0);
+  else if("off" in x)meetDo(x.off?`${day} 정모를 취소했어요.`:`${day} 정모를 다시 열었어요.`,"cancelMeet",d,!!x.off);
+  else if(x.out)meetDo(`${x.out}번 코트를 뺐어요.`,"removeCourt",d,+x.out);
+};
+$("#meetBody").onchange=e=>{if("g" in e.target.dataset)meetDo("게스트 인원을 저장했어요.","vote",e.target.closest("[data-d]").dataset.d,true,+e.target.value)};
+$("#meetBody").onsubmit=e=>{e.preventDefault();const n=+e.target.querySelector("input").value;meetDo(`${n}번 코트를 추가했어요.`,"addCourt",e.target.closest("[data-d]").dataset.d,n)};
+
 /* 추천 대진 */
 let att=new Set(),plan=null;
 try{att=new Set(JSON.parse(localStorage.getItem("apex-att")||"[]"));plan=JSON.parse(localStorage.getItem("apex-plan")||"null");if(plan?.date!==today()){plan=null;att.clear()}}catch(e){}
-const savePlan=()=>{try{localStorage.setItem("apex-att",JSON.stringify([...att]));localStorage.setItem("apex-plan",JSON.stringify(plan))}catch(e){}};
+let picked=!!plan; // 직접 고르기 전까지는 오늘 정모의 참석 투표를 따라갑니다
+function fromVotes(){
+  const m=!picked&&S.ready&&S.meets.find(x=>x.date===today()&&!x.canceled);if(!m)return;const t=tally(m);
+  att=new Set(t.yes.map(v=>v.name));$("#guests").value=Math.min(8,t.g);
+}
+const savePlan=()=>{picked=true;try{localStorage.setItem("apex-att",JSON.stringify([...att]));localStorage.setItem("apex-plan",JSON.stringify(plan))}catch(e){}};
 /* 경기 수가 적은 분은 5할 쪽으로 당겨서 봅니다. */
 function power(){const R=ranked(S.matches.filter(m=>m.date.slice(0,4)===today().slice(0,4))),M={};R.st.forEach(p=>M[p.id]={rk:p.rk,r:(p.W+p.D/2+1)/(p.g+2)});return id=>M[id]||{r:.5}}
 /* 여러 번 짜 보고 출전 횟수가 고르고, 팀 실력이 비슷하고, 같은 파트너와 연속 출전이 적은 안을 고릅니다. */
@@ -283,10 +341,11 @@ function build(ids,n){
   return best.games;
 }
 $("#games").innerHTML=[4,5,6,7,8,9,10,12].map(n=>`<option value="${n}" ${n===8?"selected":""}>${n}경기</option>`).join("");
-$("#guests").innerHTML=[0,1,2,3,4].map(n=>`<option value="${n}">${n?`게스트 ${n}명`:"게스트 없음"}</option>`).join("");
+$("#guests").innerHTML=[0,1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">${n?`게스트 ${n}명`:"게스트 없음"}</option>`).join("");
 const crew=()=>[...att,...Array.from({length:+$("#guests").value},(_,i)=>`${GUEST} ${i+1}`)];
-$("#guests").onchange=()=>pair();
+$("#guests").onchange=()=>{picked=true;pair()};
 function pair(){
+  fromVotes();
   const list=active(),P=power();if(S.ready)att=new Set([...att].filter(i=>list.some(m=>m.id===i)));
   $("#attN").textContent=`참석 ${crew().length}명`;$("#attAll").textContent=att.size&&att.size===list.length?"모두 해제":"모두 선택";$("#make").disabled=!S.ready||!att.size||crew().length<4;
   $("#att").innerHTML=list.map(m=>`<button type="button" data-a="${esc(m.id)}" aria-pressed="${att.has(m.id)}">${esc(m.name)}${P(m.id).rk?`<small>${P(m.id).rk}위</small>`:""}</button>`).join("");
@@ -377,7 +436,7 @@ $("#memBody").onclick=async e=>{const id=e.target.dataset.rest,rs=e.target.datas
 $("#testBox").onclick=e=>remove(e,"deleteTests",members,"#memMsg");
 $("#minGames").onchange=async e=>{const n=parseInt(e.target.value,10);if(!Number.isFinite(n)){e.target.value=S.min;return}const v=Math.max(0,Math.min(50,n));e.target.value=v;try{await write("setMinGames",v);say("#memMsg","최소 경기 수를 저장했어요.")}catch(x){say("#memMsg",x.error,true)}};
 
-function all(){rank();log();picks();pair();members();pinBox();$("#lock").hidden=!S.edit}
+function all(){rank();meet();log();picks();pair();members();pinBox();$("#lock").hidden=!S.edit}
 function live(on,t){$("#live").classList.toggle("on",on);$("#liveTxt").textContent=t}
 function contact(c){$("#cAcct").textContent=c.account||"아직 등록되지 않았어요.";$("#cAsk").textContent=c.ask||"아직 등록되지 않았어요."}
 function keep(p,k="apex-pin"){try{p?localStorage.setItem(k,p):localStorage.removeItem(k)}catch(e){}}
@@ -388,7 +447,7 @@ function door(msg){
 }
 function relock(){S.pin="";S.edit=false;keep("");all()}
 function apply(d){
-  S.members=d.members.map(m=>({...m,id:m.name}));S.matches=d.matches;S.min=d.minGames;S.ready=true;S.fail="";if(d.me)S.me=d.me;
+  S.members=d.members.map(m=>({...m,id:m.name}));S.matches=d.matches;S.min=d.minGames;S.meets=d.meets||[];S.ready=true;S.fail="";if(d.me)S.me=d.me;
   if(d.contact)contact(d.contact);
   if(d.unlocked){S.edit=true;S.pinSet=d.pinSet}
   live(true,S.me+" 회원님");all();
@@ -427,6 +486,7 @@ async function load(){
   S.loading=false;
 }
 try{S.key=localStorage.getItem("apex-key")||"";S.pin=localStorage.getItem("apex-pin")||"";cur=sessionStorage.getItem("apex-tab")||"rank"}catch(e){}
+if(location.hash==="#meet")cur="meet"; // 단톡방 글의 주소로 들어온 경우
 $("#fDate").value=today();tab(cur);score();all();door();load();
 setInterval(()=>{if(!S.dateTouched)$("#fDate").value=today();if(!document.hidden)load()},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
